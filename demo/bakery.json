@@ -1,7 +1,7 @@
 {
   "project": "Corner Bakery",
-  "said": "fix everything and make it perfect",
-  "guess": "a page where regulars order tomorrow's bread before 8 pm, and you see one list to bake from",
+  "said": "I want something for my bakery's regulars",
+  "guess": "a page where regulars order bread",
   "know": [
     {
       "text": "Orders close at 8 pm",
@@ -22,122 +22,157 @@
   ],
   "questions": [
     {
-      "topic": "Your idea",
-      "type": "swipe",
-      "ask": "Which of these belong in the first version?",
-      "why": "All of these could fit. Fewer things means it opens sooner.",
+      "topic": "Who",
+      "ask": "Picture the first person who uses it. Who is it?",
+      "why": "One real person makes every other choice easier.",
+      "options": [
+        {
+          "label": "The Saturday regular",
+          "detail": "Comes every week and hates finding the sourdough gone.",
+          "say": "regulars who are sad when the sourdough is gone",
+          "pick": true
+        },
+        {
+          "label": "The busy parent",
+          "detail": "Wants to grab bread in one minute on the way home.",
+          "say": "parents who have one minute on the way home"
+        },
+        {
+          "label": "The cafe next door",
+          "detail": "Orders 30 rolls a day. Fewer people, bigger orders.",
+          "say": "small cafes nearby that need rolls every day"
+        }
+      ]
+    },
+    {
+      "topic": "When",
+      "ask": "What are they doing when they reach for it?",
+      "why": "It decides how fast it has to be.",
+      "options": [
+        {
+          "label": "On the sofa at 8 pm",
+          "detail": "Thinking about breakfast. They have time to choose.",
+          "say": "in the evening, thinking about breakfast",
+          "pick": true
+        },
+        {
+          "label": "Standing in the queue",
+          "detail": "They want it over with, so two taps at most.",
+          "say": "in the queue, to skip it next time"
+        },
+        {
+          "label": "When a loaf comes out",
+          "detail": "You tell them it's warm. They come right away.",
+          "say": "the moment a warm loaf comes out"
+        }
+      ]
+    },
+    {
+      "topic": "The magic",
+      "ask": "What's the one moment they tell a friend about?",
+      "why": "This is what the page is really for.",
+      "options": [
+        {
+          "label": "Their name on the bag",
+          "detail": "The bread is waiting, and nobody can take it.",
+          "say": "the bread is waiting with their name on the bag",
+          "pick": true
+        },
+        {
+          "label": "It knows their order",
+          "detail": "\"The usual?\" One tap, and it's done.",
+          "say": "one tap orders their usual"
+        },
+        {
+          "label": "The smell alert",
+          "detail": "A message when their favourite leaves the oven.",
+          "say": "they hear about their favourite the minute it leaves the oven"
+        }
+      ]
+    },
+    {
+      "topic": "The baker",
+      "ask": "What is the only thing the baker has to do?",
+      "why": "At 4 am, every extra step hurts.",
+      "options": [
+        {
+          "label": "Read one list",
+          "detail": "\"14 sourdough, 6 rye.\" Nothing to add up.",
+          "say": "read one list at 4 am",
+          "pick": true
+        },
+        {
+          "label": "Tap when it's baked",
+          "detail": "Customers know it's ready, but hands are full of flour.",
+          "say": "tap once when a tray is ready"
+        },
+        {
+          "label": "Nothing at all",
+          "detail": "The list prints itself. You need a printer.",
+          "say": "pick up the list from the printer"
+        }
+      ]
+    },
+    {
+      "topic": "First version",
+      "type": "many",
+      "ask": "What has to be in it on day one?",
+      "why": "Fewer things means it opens sooner.",
       "options": [
         {
           "label": "Order for tomorrow",
-          "pick": true,
-          "detail": "Regulars pick their bread the evening before."
-        },
-        {
-          "label": "Pay online",
-          "detail": "No cash at the counter, but a card company takes a cut."
-        },
-        {
-          "label": "Loyalty points",
-          "detail": "The tenth loaf is free."
-        },
-        {
-          "label": "One list to bake from",
-          "pick": true,
-          "detail": "\"14 sourdough, 6 rye\", ready at 4 am."
-        },
-        {
-          "label": "Home delivery",
-          "detail": "Someone has to drive it."
+          "detail": "The whole reason for the page.",
+          "say": "orders for tomorrow",
+          "pick": true
         },
         {
           "label": "Cancel an order",
-          "pick": true,
-          "detail": "Plans change, and nobody has to call you."
+          "detail": "Or you bake bread nobody collects.",
+          "say": "a way to cancel",
+          "pick": true
         },
         {
-          "label": "Recipe blog",
-          "detail": "Nice to read, slow to write."
+          "label": "Pay online",
+          "detail": "No cash at the counter, but a card company takes a cut.",
+          "say": "online payment"
+        },
+        {
+          "label": "Loyalty points",
+          "detail": "The tenth loaf is free. Nice, but it can wait.",
+          "say": "a free tenth loaf"
         }
       ]
     },
     {
-      "topic": "The feeling",
-      "type": "mix",
-      "ask": "How should ordering feel to a regular?",
-      "why": "This decides the words, the pictures and how many steps there are.",
+      "topic": "Not this",
+      "ask": "What should nobody mix it up with?",
+      "why": "Saying what it isn't keeps it small.",
       "options": [
         {
-          "label": "Quick and quiet",
-          "detail": "Two taps and done, like a light switch.",
+          "label": "A delivery app",
+          "detail": "They come to you, and you keep every rupee.",
+          "say": "a delivery app",
           "pick": true
         },
         {
-          "label": "Warm and chatty",
-          "detail": "It knows your name and what you had last week."
-        }
-      ]
-    },
-    {
-      "topic": "Late orders",
-      "ask": "Asha orders at 8:05 pm. What happens?",
-      "why": "Today she gets a thank you, but her bread is never baked.",
-      "options": [
-        {
-          "label": "Say sorry and stop",
-          "detail": "Simple, but you may lose the sale."
+          "label": "A web shop",
+          "detail": "No cart, no account, no checkout.",
+          "say": "a web shop with a cart"
         },
         {
-          "label": "Offer the day after",
-          "detail": "\"Tomorrow is closed. Want it on Thursday?\"",
-          "pick": true
-        },
-        {
-          "label": "Let the baker decide",
-          "detail": "Saves the sale, but wakes the baker with a question."
-        }
-      ]
-    },
-    {
-      "topic": "Who sees what",
-      "type": "many",
-      "ask": "Who else needs to see the orders?",
-      "why": "Only the baker can see them today.",
-      "options": [
-        {
-          "label": "The person at the counter",
-          "detail": "They hand over the bread and take the money.",
-          "pick": true
-        },
-        {
-          "label": "The customer",
-          "detail": "They check what they ordered, instead of calling you.",
-          "pick": true
-        },
-        {
-          "label": "The delivery driver",
-          "detail": "Only if you deliver one day."
-        }
-      ]
-    },
-    {
-      "topic": "Good enough",
-      "ask": "It has been open for two weeks. What tells you it worked?",
-      "why": "Then we both know when to stop.",
-      "options": [
-        {
-          "label": "The phone stops ringing",
-          "detail": "Fewer calls about orders."
-        },
-        {
-          "label": "Less bread is thrown away",
-          "detail": "You bake what was ordered."
-        },
-        {
-          "label": "20 regulars use it",
-          "detail": "And they come back without being asked.",
-          "pick": true
+          "label": "A newsletter",
+          "detail": "It only speaks when there's bread.",
+          "say": "another newsletter"
         }
       ]
     }
+  ],
+  "idea": [
+    "It's for {1}.",
+    "They open it {2}.",
+    "With it, {3}.",
+    "The baker only has to {4}.",
+    "The first version has {5}.",
+    "It's not {6}."
   ]
 }

@@ -2,11 +2,13 @@
 
 ## Unreleased
 
-- Two new kinds of round: swipe cards (yes, no, not sure) and a slider for "a bit of both".
-- Sound, movement and a score at the end. Sound can be turned off, and reduced motion is respected.
-- Made for people with only a rough idea: the AI suggests, and always marks its own pick.
+- The game now builds your idea: a paragraph with gaps that your answers fill, ready to copy at the end.
+- Before asking, the skill works out who the project is for, what stops them and what changes for them, from the code itself.
+- Multiple choice only, with every option on the screen. Some questions take several answers, most important first.
+- New look and sound. Sound can be turned off, and reduced motion is respected.
+- A game can be written for someone else (`intro`, `to`) and stay open longer (`--hours 24`). `--log` records a playtest on your own computer.
 - `game.js <file> --check` tests a game without opening it.
-- Fixed: on a phone, the map could show through the text.
+- Changed: a game file now needs `idea`, and every option needs `say`.
 
 ## 0.1.0 (31 December 2026)
 

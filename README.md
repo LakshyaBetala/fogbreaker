@@ -10,10 +10,10 @@
 
 Fogbreaker is a Claude Code plugin with two small skills:
 
-- **Check Everything** turns a vague request into a short game. It shows what the AI understood, asks about the rest, then finishes exactly what you agreed on.
+- **Check Everything** turns a vague idea into a clear one. It works out what it can from your project, asks about the rest in a short game, then finishes exactly what you agreed on.
 - **Boss Fight** gives you one real-world test that only a person can do, and doesn't let the AI claim the win for you.
 
-![Answering questions clears the fog from a map of the project](demo/demo.gif)
+![Each answer fills a blurry gap in the idea until the whole paragraph is clear](demo/demo.gif)
 
 ## Install
 
@@ -32,42 +32,35 @@ Talk the way you already do:
 
 > fix everything and make it perfect
 
-The AI reads your notes and code first, and changes nothing. Then a page opens on your computer.
+Or, when you can't explain it yet:
+
+> i made this app but i can't explain the idea properly
+
+The AI reads your notes and code first, and changes nothing. It looks for the person the project is really for, what stops them, and what changes for them. Then a page opens on your computer.
 
 ### 1. See what it understood
 
-It makes one guess at what you mean and lists the facts it is relying on. Press **That's wrong** on any of them, and its tile turns red.
+It makes one guess at what you mean and lists the facts it is relying on. Press **That's wrong** on any of them and say what is true.
 
 ![The first page, with the AI's guess and one fact marked as wrong](docs/images/1-understood.png)
 
-### 2. Clear the fog
+### 2. Make it sharp
 
-You only need a rough idea. The AI suggests, and you react. Every round comes from your own project, and you can always add your own words or let the AI pick.
+You only need a rough idea. Your idea starts as a paragraph with blurry gaps, and every answer fills one. Every question comes with a suggestion, so you can react instead of starting from nothing.
 
-**Swipe** through guesses about what you want: yes, no, or not sure.
+![A question with three options and a suggestion, next to the idea so far](docs/images/2-question.png)
 
-![A card called "Order for tomorrow" being swiped to yes](docs/images/2-swipe.png)
+Sometimes more than one answer is true. Choose several, the most important first.
 
-**Mix** two good things when you want a bit of both.
+![Two answers chosen and numbered in order](docs/images/2-many.png)
 
-![A slider between "Quick and quiet" and "Warm and chatty"](docs/images/2-mix.png)
+None of them right? Press **Something else** and say it your way. Not sure? Let the AI use its suggestion. It is marked as a guess, so you can change it later.
 
-**Choose** what happens at a real moment, one answer or several.
+### 3. Read your idea
 
-![A question about what happens when someone orders too late](docs/images/2-question.png)
+You get the whole idea in plain sentences, ready to copy. Coloured parts are yours, white parts are the AI's guesses.
 
-### 3. Agree on what "perfect" means
-
-You see your decisions, the AI's guesses and its mistakes on one page before anything is built.
-
-![The cleared map, with the decisions beside it](docs/images/3-agreed.png)
-
-| Tile | Meaning |
-|---|---|
-| Green | Clear: you decided it, or the AI already knew |
-| Yellow | The AI's guess, because you weren't sure |
-| Red | The AI had it wrong and you corrected it |
-| White | Still fog |
+![The finished idea, with every gap filled](docs/images/3-agreed.png)
 
 ### 4. Watch it finish
 
@@ -119,15 +112,16 @@ npm run demo
 - Tested in Claude Code. The game is plain Node, so other agents may be able to run it, but that is untested. Boss Fight needs Claude Code's chat files.
 - The game opens in a browser on the computer running the agent. On a phone, by voice or over SSH, the questions come in the chat instead.
 - The AI writes the questions, so they are as good as what it finds. A project with a CLAUDE.md gets better ones.
+- It makes your idea clear. It can't tell you whether people want it.
 - Boss Fight stops an AI from claiming a win by accident. It is not security: anyone can edit the file.
 
 ## How it works
 
 | File | What it does |
 |---|---|
-| [`skills/check-everything/SKILL.md`](skills/check-everything/SKILL.md) | Tells the agent when to step in, how to write good questions, and how to finish |
+| [`skills/check-everything/SKILL.md`](skills/check-everything/SKILL.md) | Tells the agent when to step in, how to understand the idea, how to write good questions, and how to finish |
 | [`skills/check-everything/game.js`](skills/check-everything/game.js) | Checks the questions, shows the game, returns the answers |
-| [`skills/check-everything/game.html`](skills/check-everything/game.html) | The game itself, in one file |
+| [`skills/check-everything/game.html`](skills/check-everything/game.html) | The game itself |
 | [`skills/boss-fight/SKILL.md`](skills/boss-fight/SKILL.md) | Tells the agent what makes a good boss |
 | [`skills/boss-fight/boss.js`](skills/boss-fight/boss.js) | Keeps the list and checks who said what |
 
@@ -150,3 +144,5 @@ Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md).
 ## License
 
 [MIT](LICENSE). Use it, change it, sell it. Keep the notice.
+
+The game's font is [Anek](https://github.com/EkType/Anek), under the [SIL Open Font License](skills/check-everything/anek-OFL.txt).
