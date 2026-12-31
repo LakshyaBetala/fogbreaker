@@ -1,8 +1,17 @@
-# Fogbreaker
+<h1 align="center">Fogbreaker</h1>
 
-**You say "make it perfect". Your AI has no idea what that means. Often, neither do you.**
+<p align="center"><b>You say "make it perfect". Your AI has no idea what that means. Often, neither do you.</b></p>
 
-Fogbreaker looks through your project, shows you what it understood, and turns the unclear parts into a short game. Answer a question, clear a tile. When the fog is gone, it finishes exactly what you agreed on, then stops.
+<p align="center">
+  <a href="https://github.com/LakshyaBetala/fogbreaker/actions/workflows/test.yml"><img src="https://github.com/LakshyaBetala/fogbreaker/actions/workflows/test.yml/badge.svg" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6f9a5b" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/dependencies-0-6f9a5b" alt="No dependencies">
+</p>
+
+Fogbreaker is a Claude Code plugin with two small skills:
+
+- **Check Everything** turns a vague request into a short game. It shows what the AI understood, asks about the rest, then finishes exactly what you agreed on.
+- **Boss Fight** gives you one real-world test that only a person can do, and doesn't let the AI claim the win for you.
 
 ![Answering questions clears the fog from a map of the project](demo/demo.gif)
 
@@ -17,17 +26,31 @@ In Claude Code:
 
 You need [Node.js](https://nodejs.org) 20 or newer. There is nothing else to install.
 
-## Use it
+## Check Everything
 
 Talk the way you already do:
 
 > fix everything and make it perfect
 
-1. **It looks first.** It reads your notes, CLAUDE.md and code, and changes nothing.
-2. **It shows what it thinks.** One guess at what you mean, and the facts it is relying on. Press "That's wrong" on any of them.
-3. **You play.** Each question comes from your project: "Someone orders at 8:05 pm. What should happen?" Pick an answer, type your own, or let the AI pick.
-4. **It locks the finish line.** Three to seven checks that can pass or fail.
-5. **It finishes them,** with a score: `███░░ 3/5`. New ideas wait for the next level.
+The AI reads your notes and code first, and changes nothing. Then a page opens on your computer.
+
+### 1. See what it understood
+
+It makes one guess at what you mean and lists the facts it is relying on. Press **That's wrong** on any of them, and its tile turns red.
+
+![The first page, with the AI's guess and one fact marked as wrong](docs/images/1-understood.png)
+
+### 2. Clear the fog
+
+Each question comes from your own project. Pick an answer, type your own, or let the AI pick.
+
+![A question about what happens when someone orders too late](docs/images/2-question.png)
+
+### 3. Agree on what "perfect" means
+
+You see your decisions, the AI's guesses and its mistakes on one page before anything is built.
+
+![The cleared map, with the decisions beside it](docs/images/3-agreed.png)
 
 | Tile | Meaning |
 |---|---|
@@ -36,9 +59,19 @@ Talk the way you already do:
 | Red | The AI had it wrong and you corrected it |
 | White | Still fog |
 
+### 4. Watch it finish
+
+Your answers become three to seven checks that can pass or fail. The AI works through them, shows the score, and stops. New ideas wait for the next level.
+
+```
+███░░ 3/5  Late orders offer the day after: passed
+```
+
+It never deploys, sends, pays or deletes because of a game. It has to ask you separately.
+
 ### It stays out of the way
 
-"Rename this button" doesn't start a game. Fogbreaker is told to step in only when nobody could say what "done" means, or when you keep repeating "still not right".
+"Rename this button" doesn't start a game. The skill is told to step in only when nobody could say what "done" means, or when you keep repeating "still not right".
 
 | Job | Questions |
 |---|---|
@@ -50,16 +83,11 @@ To start it yourself, use `/fogbreaker:check-everything`.
 
 ## Boss Fight
 
-Some things only a person can check: how it feels on a real phone, or what a customer says. The second skill, `boss-fight`, turns the most important one into a single task of ten minutes or less.
+Some things only a person can check: how it feels on a real phone, or what a customer says. Boss Fight turns the most important one into a single task of ten minutes or less.
 
-```
-Level 1 | 0 beaten | 1 waiting
-#1 [Corner Bakery] Ask one regular to order bread on their own phone (about 10 min) | Bring back: where they got stuck
-```
+![A win is refused because the words are not the user's, then accepted when they are](docs/images/4-boss-fight.png)
 
-Come back and say what happened. The script looks for your words in the messages you sent, so the AI can't claim the win for you. Finding out that it failed counts as a win.
-
-Ask "what's my boss?" to see what is waiting.
+You don't type these commands. Ask "what's my boss?", do the task, then tell the AI what happened. The script looks for your words in the messages you sent, so the AI can't make up the result. Finding out that it failed counts as a win.
 
 ## Try the demo
 
@@ -71,7 +99,7 @@ npm run demo
 
 ## Privacy
 
-- The game runs on your computer, on a private address that only your computer can open. It loads nothing from the internet.
+- The game runs on your computer, at a private address that only your computer can open. The page loads nothing from the internet.
 - Your answers go to a file next to the game file, and to your AI agent.
 - Boss Fight reads the current Claude Code chat file to check your words. It keeps its list in `~/.claude/boss-fight.json`.
 - Neither script sends anything anywhere.
@@ -83,17 +111,32 @@ npm run demo
 - The AI writes the questions, so they are as good as what it finds. A project with a CLAUDE.md gets better ones.
 - Boss Fight stops an AI from claiming a win by accident. It is not security: anyone can edit the file.
 
+## How it works
+
+| File | What it does |
+|---|---|
+| [`skills/check-everything/SKILL.md`](skills/check-everything/SKILL.md) | Tells the agent when to step in, how to write good questions, and how to finish |
+| [`skills/check-everything/game.js`](skills/check-everything/game.js) | Checks the questions, shows the game, returns the answers |
+| [`skills/check-everything/game.html`](skills/check-everything/game.html) | The game itself, in one file |
+| [`skills/boss-fight/SKILL.md`](skills/boss-fight/SKILL.md) | Tells the agent what makes a good boss |
+| [`skills/boss-fight/boss.js`](skills/boss-fight/boss.js) | Keeps the list and checks who said what |
+
 ## Similar tools
 
 - [grill-me](https://github.com/mattpocock/skills) interviews you in depth in the chat. Choose it if you like to talk a design through.
 - [Spec Quest](https://github.com/danships/spec-quest) also turns open questions into game levels, to write a spec.
 
-Fogbreaker is for the moment before that, when all you have is "fix everything". It shows what the AI got wrong, and carries on until the work is checked.
+Fogbreaker is for the moment before that, when all you have is "fix everything".
 
-## Contributing
+## Taking part
 
-The most useful thing you can send is a question that was bad, boring or missing, with what you had asked for. Please open an issue.
+- **A question was bad, boring or missing?** [Tell us](https://github.com/LakshyaBetala/fogbreaker/issues/new/choose). It is the most useful thing you can send.
+- **Want to change something?** Read [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Found a security problem?** Read [SECURITY.md](SECURITY.md) first.
+- **What changed?** See the [changelog](CHANGELOG.md).
 
-For code, run `npm test`. There are no dependencies, and it should stay that way.
+Everyone here follows the [code of conduct](CODE_OF_CONDUCT.md).
 
-[MIT](LICENSE)
+## License
+
+[MIT](LICENSE). Use it, change it, sell it. Keep the notice.

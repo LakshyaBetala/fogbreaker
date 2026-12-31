@@ -1,0 +1,22 @@
+name: Something is broken
+description: The game or Boss Fight didn't work
+labels: [bug]
+body:
+  - type: textarea
+    id: happened
+    attributes:
+      label: What did you do, and what happened?
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Your computer
+      placeholder: Windows 11, Node 24, Claude Code 2.1, Chrome
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Error message, if there was one
+      render: text

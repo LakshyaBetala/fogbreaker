@@ -1,0 +1,15 @@
+name: Idea
+description: Something that would make it better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: moment
+    attributes:
+      label: When did you wish for this?
+      description: Describe the moment, not the feature.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would have helped?
