@@ -40,6 +40,23 @@ These are limits, not targets. Keep a question only if two answers would lead to
 - If a question only makes sense after another answer, leave it for a second round.
 - Plain words. No jargon the user hasn't used.
 
+The player often has only a rough idea and may not be technical. They can't answer "what do you want?", but they can react to something concrete, so suggest. Settle technical choices yourself.
+
+Add one or two questions about something they have probably not noticed: a person nobody mentioned, a bad moment, or two parts that don't fit ("the page says 8 pm, but the code still takes orders at 11"). Only if it is truly there.
+
+Plain words, and enough detail to answer without looking anything up.
+
+Choose the kind of round that makes answering easiest:
+
+| `type` | Use it when | Options |
+|---|---|---|
+| `swipe` | The idea is vague. Each card is one concrete guess about the product: yes, no, or not sure. Never for finding out what is wrong or how things are today: ask that directly. | 3 to 8 cards, 5 is usually enough; `pick` on each one you'd say yes to |
+| `pick` (default) | One real choice, where each answer leads somewhere different | 2 to 4; `pick` on one |
+| `many` | Several can be true at once | 2 to 6; `pick` on each you'd choose |
+| `mix` | They'd want some of both, or can't put the feeling into words: "quick and quiet" or "warm and chatty" | 2, both good; `pick` on one |
+
+Swipe cards need a few you honestly expect a "no" to. If every card is a yes, you learn nothing. Mix the kinds when there are 4 questions or more, but never pick a kind only for variety.
+
 ## 4. Play
 
 Write the game to a temporary file outside the project:
@@ -48,10 +65,10 @@ Write the game to a temporary file outside the project:
 {
   "project": "Corner Bakery",
   "said": "their request, word for word",
-  "guess": "one sentence that finishes 'I think you mean: '",
+  "guess": "up to 25 words that finish the sentence 'I think you mean: ', without repeating it",
   "know": [{ "text": "a fact you will rely on", "from": "where you saw it" }],
   "questions": [{
-    "topic": "two or three words", "ask": "the question", "why": "why it matters, in one line",
+    "type": "pick", "topic": "two or three words", "ask": "the question", "why": "why it matters, in one line",
     "options": [
       { "label": "short answer", "detail": "what would happen", "pick": true },
       { "label": "another", "detail": "what would happen" }
@@ -60,7 +77,7 @@ Write the game to a temporary file outside the project:
 }
 ```
 
-`know`: up to 8, the ones that would hurt most if wrong. Never list a guess as a fact. `options`: 2 to 4, with your pick marked once. Add `"many": true` to let them choose several or none.
+`know`: up to 8, the ones that would hurt most if wrong. Mark every guess as yours: "I'll assume ...", from "my guess". Check it first with `node "<this folder>/game.js" "<that file>" --check`, and fix what it refuses.
 
 Then run `node "<this folder>/game.js" "<that file>"`, in the background if you can. It opens a page on their computer, waits up to an hour, and prints the answers. Tell them the game is open and give them the printed link. If you have a browser pane they can see, add `--no-open` and open the link there.
 

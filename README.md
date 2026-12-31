@@ -42,7 +42,17 @@ It makes one guess at what you mean and lists the facts it is relying on. Press 
 
 ### 2. Clear the fog
 
-Each question comes from your own project. Pick an answer, type your own, or let the AI pick.
+You only need a rough idea. The AI suggests, and you react. Every round comes from your own project, and you can always add your own words or let the AI pick.
+
+**Swipe** through guesses about what you want: yes, no, or not sure.
+
+![A card called "Order for tomorrow" being swiped to yes](docs/images/2-swipe.png)
+
+**Mix** two good things when you want a bit of both.
+
+![A slider between "Quick and quiet" and "Warm and chatty"](docs/images/2-mix.png)
+
+**Choose** what happens at a real moment, one answer or several.
 
 ![A question about what happens when someone orders too late](docs/images/2-question.png)
 

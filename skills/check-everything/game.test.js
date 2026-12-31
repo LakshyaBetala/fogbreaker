@@ -5,9 +5,16 @@ const game = { project: 'p', said: 'fix everything', guess: 'a bill tool', know:
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fog-')), f = path.join(dir, 'g.json'), js = path.join(__dirname, 'game.js');
 test.after(() => fs.rmSync(dir, { recursive: true }));
 test('refuses a bad game', () => {
-  for (const bad of [{ questions: [] }, { questions: Array(16).fill(q) }, { questions: [{ ...q, options: q.options.map(o => ({ ...o, pick: false })) }] }, { said: '' }]) {
+  for (const bad of [{ questions: [] }, { questions: Array(16).fill(q) }, { questions: [{ ...q, options: q.options.map(o => ({ ...o, pick: false })) }] }, { said: '' },
+    { guess: 'I think you mean: a bill tool' }, { questions: [{ ...q, ask: 'long '.repeat(40) }] },
+    { questions: [{ ...q, type: 'constructor' }] }, { questions: [{ ...q, type: 'swipe' }] }, { questions: [{ ...q, type: 'mix', options: [...q.options, q.options[1]] }] }]) {
     fs.writeFileSync(f, JSON.stringify({ ...game, ...bad })); assert.equal(spawnSync(process.execPath, [js, f, '--no-open']).status, 1);
   }
+});
+test('accepts every kind of round', () => {
+  const swipe = { ...q, type: 'swipe', options: ['Chat', 'Maps', 'Ads', 'Bills'].map(label => ({ label, pick: label === 'Bills' })) };
+  fs.writeFileSync(f, JSON.stringify({ ...game, questions: [q, { ...q, type: 'many' }, { ...q, type: 'mix' }, swipe] }));
+  assert.match(spawnSync(process.execPath, [js, f, '--check'], { encoding: 'utf8' }).stdout, /Good to play/);
 });
 test('serves the game only to its own address and returns the answers', async () => {
   fs.writeFileSync(f, JSON.stringify(game));

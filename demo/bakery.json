@@ -22,92 +22,120 @@
   ],
   "questions": [
     {
-      "topic": "This level",
-      "ask": "Which of these should we fix now?",
-      "why": "I found three real gaps.",
-      "many": true,
+      "topic": "Your idea",
+      "type": "swipe",
+      "ask": "Which of these belong in the first version?",
+      "why": "All of these could fit. Fewer things means it opens sooner.",
       "options": [
         {
-          "label": "Late orders vanish",
-          "detail": "An order at 8:05 says thank you, but never reaches the list.",
+          "label": "Order for tomorrow",
+          "pick": true,
+          "detail": "Regulars pick their bread the evening before."
+        },
+        {
+          "label": "Pay online",
+          "detail": "No cash at the counter, but a card company takes a cut."
+        },
+        {
+          "label": "Loyalty points",
+          "detail": "The tenth loaf is free."
+        },
+        {
+          "label": "One list to bake from",
+          "pick": true,
+          "detail": "\"14 sourdough, 6 rye\", ready at 4 am."
+        },
+        {
+          "label": "Home delivery",
+          "detail": "Someone has to drive it."
+        },
+        {
+          "label": "Cancel an order",
+          "pick": true,
+          "detail": "Plans change, and nobody has to call you."
+        },
+        {
+          "label": "Recipe blog",
+          "detail": "Nice to read, slow to write."
+        }
+      ]
+    },
+    {
+      "topic": "The feeling",
+      "type": "mix",
+      "ask": "How should ordering feel to a regular?",
+      "why": "This decides the words, the pictures and how many steps there are.",
+      "options": [
+        {
+          "label": "Quick and quiet",
+          "detail": "Two taps and done, like a light switch.",
           "pick": true
         },
         {
-          "label": "The bake list is hard to read",
-          "detail": "It lists people. Nobody can see that 14 sourdough are needed.",
-          "pick": true
-        },
-        {
-          "label": "No way to cancel",
-          "detail": "Customers have to phone you."
+          "label": "Warm and chatty",
+          "detail": "It knows your name and what you had last week."
         }
       ]
     },
     {
       "topic": "Late orders",
-      "ask": "Someone orders at 8:05 pm. What should happen?",
-      "why": "Right now they think they have bread coming.",
+      "ask": "Asha orders at 8:05 pm. What happens?",
+      "why": "Today she gets a thank you, but her bread is never baked.",
       "options": [
+        {
+          "label": "Say sorry and stop",
+          "detail": "Simple, but you may lose the sale."
+        },
         {
           "label": "Offer the day after",
           "detail": "\"Tomorrow is closed. Want it on Thursday?\"",
           "pick": true
         },
         {
-          "label": "Say sorry and stop",
-          "detail": "Simple, but you may lose the sale."
-        },
-        {
-          "label": "Let you decide",
-          "detail": "It waits for your yes or no on your phone."
+          "label": "Let the baker decide",
+          "detail": "Saves the sale, but wakes the baker with a question."
         }
       ]
     },
     {
-      "topic": "Bake list",
-      "ask": "What does the baker need to see first at 4 am?",
-      "why": "The list can only have one thing at the top.",
+      "topic": "Who sees what",
+      "type": "many",
+      "ask": "Who else needs to see the orders?",
+      "why": "Only the baker can see them today.",
       "options": [
         {
-          "label": "Totals",
-          "detail": "14 sourdough, 9 rye, 30 rolls",
+          "label": "The person at the counter",
+          "detail": "They hand over the bread and take the money.",
           "pick": true
         },
         {
-          "label": "Customers",
-          "detail": "Asha: 2 sourdough. Tom: 1 rye."
-        }
-      ]
-    },
-    {
-      "topic": "Who tries it",
-      "ask": "Who must be able to use this when we stop?",
-      "why": "This decides how careful the last checks are.",
-      "options": [
-        {
-          "label": "Real customers",
-          "detail": "I also check small phones and bad connections.",
+          "label": "The customer",
+          "detail": "They check what they ordered, instead of calling you.",
           "pick": true
         },
         {
-          "label": "Only you",
-          "detail": "Rough edges are fine for now."
+          "label": "The delivery driver",
+          "detail": "Only if you deliver one day."
         }
       ]
     },
     {
-      "topic": "Never change",
-      "ask": "What must stay exactly as it is?",
-      "why": "So I don't fix something you love.",
-      "many": true,
+      "topic": "Good enough",
+      "ask": "It has been open for two weeks. What tells you it worked?",
+      "why": "Then we both know when to stop.",
       "options": [
         {
-          "label": "The hand-drawn menu",
-          "detail": "Colours, pictures and names stay."
+          "label": "The phone stops ringing",
+          "detail": "Fewer calls about orders."
         },
         {
-          "label": "No accounts",
-          "detail": "Customers never have to sign up."
+          "label": "Less bread is thrown away",
+          "detail": "You bake what was ordered."
+        },
+        {
+          "label": "20 regulars use it",
+          "detail": "And they come back without being asked.",
+          "pick": true
         }
       ]
     }
