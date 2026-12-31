@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clear the fog</title>
+<style>
+:root{--sea:#bfd8d6;--sea2:#a9c8c6;--ink:#1e2f33;--soft:#4c6165;--card:#fbf7ec;--line:#d8cfb8;--land:#6f9a5b;--land2:#8bb06d;--sand:#e8b84f;--red:#b5432e;--fog:#eef2f1}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--sea);font:17px/1.5 "Trebuchet MS","Gill Sans",Verdana,sans-serif;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#map{position:sticky;top:0;height:100dvh;padding:20px;display:flex;flex-direction:column;background:repeating-linear-gradient(0deg,transparent 0 38px,var(--sea2) 38px 39px)}
+#map svg{flex:1;min-height:0;width:100%}#score{font-size:15px;margin:0;font-weight:bold}.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:0}.key i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--ink)}
+main{background:var(--card);padding:clamp(22px,5vw,64px);display:flex;flex-direction:column;justify-content:center;min-height:100dvh}
+main>*{max-width:600px;width:100%}h1{font-size:clamp(25px,3vw,36px);line-height:1.18;margin:0 0 12px;text-wrap:balance}h1:focus{outline:0!important}h2{font-size:18px;margin:24px 0 6px}p{margin:0 0 14px}.why{color:var(--soft)}
+.opt{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:10px;padding:13px 16px;margin:0 0 10px;cursor:pointer}
+.opt b{display:block}.opt span{color:var(--soft);font-size:15.5px}.opt em{font-style:normal;font-size:14px;color:#7a5200}.opt:hover{border-color:var(--ink)}.opt[aria-pressed=true]{border-color:var(--land);background:#eef5e8;box-shadow:inset 5px 0 0 var(--land)}
+textarea{width:100%;font:inherit;color:inherit;padding:11px 13px;border:2px solid var(--line);border-radius:10px;background:#fff;min-height:58px;resize:vertical;margin-bottom:10px}label{display:block;font-weight:bold;margin:8px 0 5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;padding:12px 0;position:sticky;bottom:0;background:var(--card)}.btn{font:inherit;font-weight:bold;border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:10px;padding:11px 20px;cursor:pointer}.btn.two{background:transparent;color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #1f6fb2;outline-offset:2px}ul{list-style:none;margin:0 0 8px;padding:0}li{padding:9px 0;border-bottom:1px solid var(--line)}li small{display:block;color:var(--soft);font-size:14.5px}.fact{display:flex;justify-content:space-between;gap:14px;align-items:start}.fact button{flex:none;font:inherit;font-size:14.5px;background:none;border:0;text-decoration:underline;color:var(--red);cursor:pointer;padding:3px}
+.hex{stroke:var(--ink);stroke-width:1.5;transition:fill .5s}.lbl{font-size:10.5px;font-weight:bold;text-anchor:middle;fill:var(--ink)}.now{stroke-width:4}.puff{fill:#fff;opacity:.95;transition:opacity .7s,transform .7s;transform-box:fill-box;transform-origin:center}.gone{opacity:0;transform:scale(1.7)}.lbl,.mark{transition:opacity .5s .2s}.foggy .lbl{opacity:0}g.t{transform-box:fill-box;transform-origin:center}.pop{animation:pop .6s}@keyframes pop{40%{transform:scale(1.14)}70%{transform:scale(.96)}}
+@media(max-width:800px){body{display:block}#map{height:37dvh;padding:10px 14px;z-index:1}main{min-height:63dvh;justify-content:flex-start}.lbl{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<section id="map" aria-label="Map of what is clear and what is not"><p id="score" aria-live="polite"></p><svg role="img" aria-labelledby="score"></svg>
+<p class="key"><span><i style="background:var(--land)"></i>Clear</span><span><i style="background:var(--sand)"></i>AI's guess</span><span><i style="background:var(--red)"></i>AI got it wrong</span><span><i style="background:var(--fog)"></i>Fog</span></p></section>
+<main></main>
+<script>
+const $=s=>document.querySelector(s),main=$('main');let G,S;
+// all text goes in as text, never as HTML
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,v]of Object.entries(p))a==='class'?e.className=v:a in e?e[a]=v:e.setAttribute(a,v);e.append(...k.filter(x=>x!=null&&x!==false));return e};
+const svg=(t,p,...k)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const a in p)e.setAttribute(a,p[a]);e.append(...k);return e};
+const store='fog'+location.pathname,save=()=>{try{sessionStorage[store]=JSON.stringify(S)}catch{}};
+const btn=(text,onclick,two)=>el('button',{class:'btn'+(two?' two':''),onclick},text);
+function spiral(n){const d=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]],o=[[0,0]];for(let r=1;o.length<n;r++){let q=0,s=-r;for(const[a,b]of d)for(let i=0;i<r;i++){o.push([q,s]);q+=a;s+=b}}return o.slice(0,n)}
+const stateOf=q=>{const a=S.a[q];return !a?'fog':a.skip?'guess':'clear'};
+const pop=(g,ms)=>{g.classList.remove('pop');setTimeout(()=>{g.classList.add('pop');g.addEventListener('animationend',()=>g.classList.remove('pop'),{once:true})},ms)};
+function map(){const R=46,n=G.know.length+G.questions.length,P=spiral(n).map(([q,r])=>[R*Math.sqrt(3)*(q+r/2),R*1.5*r]),v=$('svg');
+ if(!v.childNodes.length){const X=P.map(p=>p[0]),Y=P.map(p=>p[1]),m=R+8,x=Math.min(...X)-m,y=Math.min(...Y)-m;v.setAttribute('viewBox',[x,y,Math.max(...X)+m-x,Math.max(...Y)+m-y].join(' '));
+  P.forEach(([x,y],i)=>{const pts=[...Array(6)].map((_,k)=>{const t=Math.PI/3*k+Math.PI/6;return[x+(R-2)*Math.cos(t),y+(R-2)*Math.sin(t)].map(z=>z.toFixed(1)).join()}).join(' ');const g=svg('g',{class:'t'},svg('polygon',{class:'hex',points:pts}));
+   if(i<G.know.length)g.append(svg('path',{d:i%2?`M${x-15} ${y+11}l15-25 15 25z`:`M${x} ${y+14}v-9M${x-10} ${y+6}h20l-10-22z`,fill:'#4f7a42',stroke:'#1e2f33',class:'mark'}));
+   else{const w=G.questions[i-G.know.length].topic.split(' ');const L=[''];for(const t of w)(L.at(-1)+' '+t).trim().length>12&&L.at(-1)?L.push(t):L[L.length-1]=(L.at(-1)+' '+t).trim();L.slice(0,3).forEach((t,k)=>g.append(svg('text',{class:'lbl',x,y:y+4+(k-(Math.min(L.length,3)-1)/2)*13},t)));
+    g.append(svg('g',{class:'puff'},svg('ellipse',{cx:x-12,cy:y+4,rx:21,ry:14}),svg('ellipse',{cx:x+13,cy:y+5,rx:20,ry:13}),svg('ellipse',{cx:x,cy:y-7,rx:20,ry:16}),svg('text',{x,y:y+8,'text-anchor':'middle','font-size':22,'font-weight':'bold',fill:'#4c6165'},'?')))}
+   v.append(g)})}
+ [...v.children].forEach((g,i)=>{const h=g.firstChild,q=i-G.know.length,s=q<0?(i in S.w?'wrong':'clear'):stateOf(q);h.style.fill=`var(--${{fog:'fog',guess:'sand',clear:i%3?'land2':'land',wrong:'red'}[s]})`;h.classList.toggle('now',q>=0&&q===S.i);g.classList.toggle('foggy',s==='fog');if(g.dataset.s&&g.dataset.s!==s&&s!=='fog')pop(g,0);g.dataset.s=s;g.querySelector('.puff')?.classList.toggle('gone',s!=='fog')});
+ const c=G.questions.filter((_,q)=>S.a[q]).length;$('#score').textContent=c===G.questions.length?'The fog is gone':`${G.questions.length-c} of ${G.questions.length} still in the fog`}
+function show(...k){save();map();main.replaceChildren(...k.filter(Boolean));const h=$('h1');h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0)}
+function start(){S.i=-1;const list=el('ul');G.know.forEach((k,i)=>{const li=el('li'),draw=()=>{const bad=i in S.w;li.replaceChildren(el('div',{class:'fact'},el('span',{},k.text,el('small',{},'From: '+k.from)),el('button',{onclick:()=>{bad?delete S.w[i]:S.w[i]='';save();map();draw()}},bad?'Undo':"That's wrong")));
+  if(bad)li.append(el('label',{htmlFor:'w'+i},"What's true instead?"),el('textarea',{id:'w'+i,value:S.w[i],oninput:e=>{S.w[i]=e.target.value;save()}}))};draw();list.append(li)});
+ show(el('p',{class:'why'},`You said: "${G.said}"`),el('h1',{},`I think you mean: ${G.guess}`),el('label',{htmlFor:'g'},'Not quite? Say it your way (optional)'),el('textarea',{id:'g',value:S.g,oninput:e=>{S.g=e.target.value;save()}}),G.know.length&&el('h2',{},'What I already know'),G.know.length&&list,el('div',{class:'row'},btn(`Clear the fog (${G.questions.length} question${G.questions.length>1?'s':''})`,()=>ask(0))))}
+function ask(i){if(i>=G.questions.length)return end();S.i=i;const q=G.questions[i],a=S.a[i]||{},picked=new Set(a.picks||[]);const next=v=>{S.a[i]=v;ask(i+1)};
+ const other=el('textarea',{id:'o',value:a.other||'',placeholder:'Say it any way you like',oninput:()=>go.disabled=!ready()}),ready=()=>q.many||picked.size||other.value.trim();
+ const go=btn(q.many?'Next':'Use this',()=>next({picks:q.many||!other.value.trim()?[...picked]:[],other:other.value.trim()}));go.disabled=!ready();
+ const opts=q.options.map((o,k)=>{const b=el('button',{class:'opt','aria-pressed':picked.has(k),onclick:()=>{if(!q.many)return next({picks:[k]});picked.has(k)?picked.delete(k):picked.add(k);b.setAttribute('aria-pressed',picked.has(k))}},el('b',{},o.label),el('span',{},o.detail),o.pick?el('em',{},' My pick'):null);return b});
+ show(el('p',{class:'why'},`${i+1} of ${G.questions.length}: ${q.topic}`),el('h1',{},q.ask),el('p',{class:'why'},q.why+(q.many?' Choose any, or none.':'')),...opts,el('label',{htmlFor:'o'},'Something else'),other,el('div',{class:'row'},go,!q.many&&btn('Not sure, you pick',()=>next({skip:true}),1),btn('Back',()=>i?ask(i-1):start(),1)))}
+function result(){const r={guess:G.guess,guess_correction:S.g.trim(),wrong_facts:Object.entries(S.w).map(([i,t])=>({fact:G.know[i].text,correction:t.trim()})),decided:[],ai_guesses:[],also:S.n.trim()};
+ G.questions.forEach((q,i)=>{const a=S.a[i];if(a.skip)r.ai_guesses.push({topic:q.topic,ask:q.ask,using:q.options.find(o=>o.pick).label});else r.decided.push({topic:q.topic,ask:q.ask,answer:[...a.picks.map(k=>q.options[k].label),a.other].filter(Boolean).join('; ')||'None of these'})});return r}
+function end(){S.i=G.questions.length;const r=result(),rows=(h,L)=>L.length?[el('h2',{},h),el('ul',{},...L.map(([a,b])=>el('li',{},a,el('small',{},b))))]:[];
+ const msg=el('p',{role:'status'}),send=btn('Send to the AI',async()=>{send.disabled=true;try{const x=await fetch('answers',{method:'POST',body:JSON.stringify(result())});if(!x.ok)throw 0;try{delete sessionStorage[store]}catch{};main.replaceChildren(el('h1',{},'Sent. Go back to your chat.'),el('p',{},'The AI now has your answers. You can close this page.'))}catch{send.disabled=false;msg.textContent='That did not send. The AI may have stopped waiting. Go back to your chat and ask it to open the game again.'}});
+ show(el('h1',{},'Here is what you are making'),el('p',{},(t=>t[0].toUpperCase()+t.slice(1))(S.g.trim()||G.guess)),...rows('You decided',r.decided.map(d=>[d.answer,d.topic])),...rows('I will guess these',r.ai_guesses.map(d=>[d.using,d.topic])),...rows('I had these wrong',r.wrong_facts.map(w=>[w.correction||'Wrong, no correction given',w.fact])),el('label',{htmlFor:'n'},'Did I miss anything?'),el('textarea',{id:'n',value:S.n,oninput:e=>{S.n=e.target.value;save()}}),el('div',{class:'row'},send,btn('Back',()=>ask(G.questions.length-1),1)),msg);[...$('svg').children].forEach((g,k)=>pop(g,250+k*70))}
+(async()=>{G=await(await fetch('game')).json();S={i:-1,a:{},w:{},g:'',n:''};try{S=JSON.parse(sessionStorage[store])}catch{}S.i<0?start():ask(S.i)})();
+</script></body></html>

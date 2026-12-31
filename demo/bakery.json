@@ -1,0 +1,115 @@
+{
+  "project": "Corner Bakery",
+  "said": "fix everything and make it perfect",
+  "guess": "a page where regulars order tomorrow's bread before 8 pm, and you see one list to bake from",
+  "know": [
+    {
+      "text": "Orders close at 8 pm",
+      "from": "CLAUDE.md"
+    },
+    {
+      "text": "Customers pay at the counter, not online",
+      "from": "README.md"
+    },
+    {
+      "text": "The baker reads the list on a phone",
+      "from": "your message on Monday"
+    },
+    {
+      "text": "Ordering works from start to finish",
+      "from": "I placed a test order"
+    }
+  ],
+  "questions": [
+    {
+      "topic": "This level",
+      "ask": "Which of these should we fix now?",
+      "why": "I found three real gaps.",
+      "many": true,
+      "options": [
+        {
+          "label": "Late orders vanish",
+          "detail": "An order at 8:05 says thank you, but never reaches the list.",
+          "pick": true
+        },
+        {
+          "label": "The bake list is hard to read",
+          "detail": "It lists people. Nobody can see that 14 sourdough are needed.",
+          "pick": true
+        },
+        {
+          "label": "No way to cancel",
+          "detail": "Customers have to phone you."
+        }
+      ]
+    },
+    {
+      "topic": "Late orders",
+      "ask": "Someone orders at 8:05 pm. What should happen?",
+      "why": "Right now they think they have bread coming.",
+      "options": [
+        {
+          "label": "Offer the day after",
+          "detail": "\"Tomorrow is closed. Want it on Thursday?\"",
+          "pick": true
+        },
+        {
+          "label": "Say sorry and stop",
+          "detail": "Simple, but you may lose the sale."
+        },
+        {
+          "label": "Let you decide",
+          "detail": "It waits for your yes or no on your phone."
+        }
+      ]
+    },
+    {
+      "topic": "Bake list",
+      "ask": "What does the baker need to see first at 4 am?",
+      "why": "The list can only have one thing at the top.",
+      "options": [
+        {
+          "label": "Totals",
+          "detail": "14 sourdough, 9 rye, 30 rolls",
+          "pick": true
+        },
+        {
+          "label": "Customers",
+          "detail": "Asha: 2 sourdough. Tom: 1 rye."
+        }
+      ]
+    },
+    {
+      "topic": "Who tries it",
+      "ask": "Who must be able to use this when we stop?",
+      "why": "This decides how careful the last checks are.",
+      "options": [
+        {
+          "label": "Real customers",
+          "detail": "I also check small phones and bad connections.",
+          "pick": true
+        },
+        {
+          "label": "Only you",
+          "detail": "Rough edges are fine for now."
+        }
+      ]
+    },
+    {
+      "topic": "Never change",
+      "ask": "What must stay exactly as it is?",
+      "why": "So I don't fix something you love.",
+      "many": true,
+      "options": [
+        {
+          "label": "The hand-drawn menu",
+          "detail": "Colours, pictures and names stay."
+        },
+        {
+          "label": "No accounts",
+          "detail": "Customers never have to sign up."
+        }
+      ]
+    }
+  ]
+}

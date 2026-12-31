@@ -1,0 +1,11 @@
+{
+  "name": "fogbreaker",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test skills/check-everything/game.test.js skills/boss-fight/boss.test.js",
+    "demo": "node skills/check-everything/game.js demo/bakery.json"
+  }
+}

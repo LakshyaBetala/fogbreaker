@@ -1,0 +1,6 @@
+{
+  "name": "fogbreaker",
+  "owner": { "name": "Lakshya Betala" },
+  "metadata": { "description": "Two small skills for people who know what they want but can't quite say it." },
+  "plugins": [{ "name": "fogbreaker", "source": "./", "description": "A question game for vague requests, and a boss fight for work only a human can test." }]
+}

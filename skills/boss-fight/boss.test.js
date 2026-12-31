@@ -1,0 +1,22 @@
+const { test } = require('node:test'), assert = require('assert'), fs = require('fs'), os = require('os'), path = require('path');
+const { spawnSync } = require('child_process');
+test('only the human can end a fight', () => {
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'boss-')), dir = path.join(home, 'projects', 'p'); fs.mkdirSync(dir, { recursive: true });
+  const run = (...a) => spawnSync(process.execPath, [path.join(__dirname, 'boss.js'), ...a], { encoding: 'utf8', env: { ...process.env, BOSS_HOME: home, CLAUDE_CODE_SESSION_ID: 's1' } });
+  const say = (text, extra = {}, t = Date.now() + 1000) => fs.appendFileSync(path.join(dir, 's1.jsonl'), JSON.stringify({ type: 'user', origin: { kind: 'human' }, timestamp: new Date(t).toISOString(), message: { content: [{ type: 'text', text }] }, ...extra }) + '\n');
+  say('he opened the bill early', {}, Date.now() - 60000);
+  assert.equal(run('new', 'Shop', '10', 'Ask one shopkeeper', 'their words').status, 0);
+  assert.notEqual(run('new', 'shop', '10', 'Another', 'x').status, 0, 'one open boss per project');
+  assert.notEqual(run('new', 'Other', 'soon', 'x', 'y').status, 0, 'minutes must be a number');
+  assert.notEqual(run('win', '1', 'he opened the bill early').status, 0, 'said before the boss');
+  say('he loved it so much', { type: 'assistant' }); say('he loved it so much', { origin: { kind: 'task-notification' } });
+  say('he loved it so much', { isMeta: true }); say('<system-reminder>he loved it so much</system-reminder> ok');
+  assert.notEqual(run('win', '1', 'he loved it so much').status, 0, 'not the human');
+  say('Bro, he said: "bill nahi khula", then laughed');
+  assert.notEqual(run('win', '1', 'he said').status, 0, 'too short');
+  assert.match(run('win', '1', 'he said bill nahi khula').stdout, /Level 2 \| 1 beaten \| 0 waiting/);
+  assert.notEqual(run('win', '1', 'he said bill nahi khula').status, 0, 'cannot win twice');
+  assert.equal(run('new', 'Shop', '5', 'Next one', 'x').status, 0);
+  say('दुकानदार को पसंद आया भाई'); assert.match(run('flee', '2', 'दुकानदार को पसंद आया').stdout, /Level 2 \| 1 beaten \| 0 waiting/);
+  fs.rmSync(home, { recursive: true });
+});
