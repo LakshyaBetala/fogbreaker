@@ -1,6 +1,6 @@
 {
   "name": "fogbreaker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Turns \"make it perfect\" into a short question game, then finishes exactly what you agreed on.",
   "author": { "name": "Lakshya Betala", "url": "https://github.com/LakshyaBetala" },
   "homepage": "https://github.com/LakshyaBetala/fogbreaker",

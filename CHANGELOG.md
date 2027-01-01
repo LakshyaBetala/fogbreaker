@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (1 January 2027)
 
 - The game now builds your idea: a paragraph with gaps that your answers fill, ready to copy at the end.
 - Before asking, the skill works out who the project is for, what stops them and what changes for them, from the code itself.
@@ -8,6 +8,7 @@
 - New look and sound. Sound can be turned off, and reduced motion is respected.
 - A game can be written for someone else (`intro`, `to`) and stay open longer (`--hours 24`). `--log` records a playtest on your own computer.
 - `game.js <file> --check` tests a game without opening it.
+- On small phones, the Next button no longer covers "Something else".
 - Changed: a game file now needs `idea`, and every option needs `say`.
 
 ## 0.1.0 (31 December 2026)
